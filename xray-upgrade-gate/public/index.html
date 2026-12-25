@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xray upgrade gate</title>
+  <meta name="description" content="Test an Xray config on v26.11.9 and v26.12.22 before you upgrade.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Xray upgrade gate</h1>
+    <p>Test your config on the new version before you restart anything.</p>
+  </header>
+
+  <main>
+    <section class="config" aria-labelledby="config-title">
+      <div class="bar">
+        <h2 id="config-title">Your config</h2>
+        <div class="tools" id="tools">
+          <label class="sr" for="sample">Sample config</label>
+          <select id="sample"></select>
+          <label class="file">Open file<input type="file" id="file" accept=".json,.jsonc,application/json"></label>
+        </div>
+        <button type="button" class="quiet" id="back" hidden>Back to original</button>
+      </div>
+      <textarea id="editor" spellcheck="false" aria-label="Xray config JSON"></textarea>
+      <div id="diff" class="diff" tabindex="0" role="region" aria-label="Changed settings" hidden></div>
+    </section>
+
+    <section class="result" aria-label="Result">
+      <div class="gate" id="gate" data-state="idle">
+        <svg viewBox="0 0 520 190" aria-hidden="true">
+          <line class="road" x1="0" y1="164" x2="520" y2="164" />
+          <g class="arm">
+            <rect x="92" y="83" width="392" height="18" rx="3" />
+            <path d="M150 83h34l-14 18h-34zM226 83h34l-14 18h-34zM302 83h34l-14 18h-34zM378 83h34l-14 18h-34z" />
+          </g>
+          <rect class="post" x="62" y="62" width="44" height="102" rx="5" />
+          <circle class="lamp" cx="84" cy="92" r="10" />
+        </svg>
+        <div role="status">
+          <p class="verdict" id="verdict"></p>
+          <p class="reason" id="reason"></p>
+        </div>
+      </div>
+
+      <ol class="versions" id="versions"></ol>
+
+      <div class="actions">
+        <button type="button" id="check">Check this config</button>
+        <button type="button" id="fix" hidden>Fix a copy and re-test</button>
+        <button type="button" id="download" hidden>Download corrected copy</button>
+      </div>
+      <p class="note" id="note"></p>
+    </section>
+  </main>
+
+  <script src="/samples.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
