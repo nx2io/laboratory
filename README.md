@@ -8,7 +8,7 @@ Small working demos, one per folder.
 
 ## Hosting
 
-One Synteq app, `laboratory`, serves every project. The root `Dockerfile` builds one image: Caddy listens on `PORT` and forwards each path to its project.
+One Synteq app, `laboratory`, serves every project at https://lab.shuriko.cc. The root `Dockerfile` builds one image: Caddy listens on `PORT` and forwards each path to its project.
 
 | Path | Project | Internal port |
 |---|---|---|
