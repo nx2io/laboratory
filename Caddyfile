@@ -1,0 +1,28 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:{$PORT:8080} {
+	redir /xray-upgrade-gate /xray-upgrade-gate/ 308
+
+	handle_path /xray-upgrade-gate/* {
+		# The project only accepts requests addressed to 127.0.0.1.
+		reverse_proxy 127.0.0.1:4173 {
+			header_up Host {upstream_hostport}
+			header_up -Origin
+		}
+	}
+
+	handle /healthz {
+		rewrite * /
+		reverse_proxy 127.0.0.1:4173 {
+			header_up Host {upstream_hostport}
+		}
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+}

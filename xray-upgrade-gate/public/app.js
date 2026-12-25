@@ -1,6 +1,8 @@
 const $ = (id) => document.getElementById(id);
 const VERSIONS = ["v26.11.9", "v26.12.22"];
-const NOTE = "This checks that Xray can load the config. It does not test a live connection.";
+const LOCAL = ["127.0.0.1", "localhost"].includes(location.hostname);
+const NOTE = "This checks that Xray can load the config. It does not test a live connection."
+  + (LOCAL ? "" : " Your config is sent to this server for the check and is not saved. Replace real keys and addresses first.");
 let corrected = null;
 
 const el = (tag, className, text) => {
@@ -49,7 +51,7 @@ function showEditor() {
 
 function reset() {
   showEditor();
-  show("idle", "Will it survive the upgrade?", "Both real Xray versions will test this config on this computer.");
+  show("idle", "Will it survive the upgrade?", `Both real Xray versions will test this config on ${LOCAL ? "this computer" : "this server"}.`);
   showVersions();
   setActions({ check: "Check this config" });
   $("note").textContent = NOTE;
@@ -105,8 +107,9 @@ async function run(path, onDone) {
     if (!response.ok) throw new Error(data.error);
     onDone(data);
   } catch (error) {
-    const offline = error instanceof TypeError;
-    show("stop", "The check didn't run", offline ? "The local server isn't answering. Start it again with node server.mjs." : error.message);
+    const offline = error instanceof TypeError || error instanceof SyntaxError;
+    const hint = LOCAL ? "Start it again with node server.mjs." : "Try again in a minute.";
+    show("stop", "The check didn't run", offline ? `The server isn't answering. ${hint}` : error.message);
     showVersions();
     setActions({ check: "Check again" });
   } finally {
@@ -161,8 +164,8 @@ $("file").addEventListener("change", async ({ target }) => {
   reset();
 });
 $("back").addEventListener("click", reset);
-$("check").addEventListener("click", () => run("/api/check", onChecked));
-$("fix").addEventListener("click", () => run("/api/fix", onFixed));
+$("check").addEventListener("click", () => run("api/check", onChecked));
+$("fix").addEventListener("click", () => run("api/fix", onFixed));
 $("download").addEventListener("click", () => {
   const link = el("a");
   link.href = URL.createObjectURL(new Blob([`${corrected}\n`], { type: "application/json" }));
