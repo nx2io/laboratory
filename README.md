@@ -6,6 +6,7 @@ Small working demos, one per folder.
 |---|---|
 | [xray-upgrade-gate](xray-upgrade-gate) | Checks whether an Xray config still loads after upgrading from v26.11.9 to v26.12.22, and fixes a copy if it doesn't |
 | [kill-switch-leak-test](kill-switch-leak-test) | Records DNS lookups that escape a VPN while it starts, fails and restarts. Command line only, not hosted |
+| [apk-http-check](apk-http-check) | Reads an Android app file and says whether the app allows unencrypted HTTP. Command line only, not hosted |
 
 ## Hosting
 
