@@ -1,0 +1,8 @@
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TOOLS="${TOOLS:-$HERE/../tools}"
+export JAVA_HOME="${JAVA_HOME:-$TOOLS/jdk}"
+export ANDROID_HOME="${ANDROID_HOME:-$TOOLS/sdk}" ANDROID_SDK_ROOT="${ANDROID_HOME:-$TOOLS/sdk}"
+export ANDROID_AVD_HOME="$HERE/avd"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/build-tools/35.0.0:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+PLATFORM="$ANDROID_HOME/platforms/android-36/android.jar"
+OUT="$HERE/build"

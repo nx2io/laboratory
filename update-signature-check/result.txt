@@ -1,0 +1,16 @@
+Android 11 emulator, own test app, throwaway keys
+
+1. Version 1, signed with key A
+$ adb install -r v1-key-a.apk
+Android: Success
+On the phone now: version 1, runs "original code"
+
+2. Changed version 2, signed with key B
+$ adb install -r v2-key-b.apk
+Android: INSTALL_FAILED_UPDATE_INCOMPATIBLE
+On the phone now: version 1, runs "original code"
+
+3. Same changed version 2, signed with "stolen" key A
+$ adb install -r v2-key-a.apk
+Android: Success
+On the phone now: version 2, runs "changed code"
