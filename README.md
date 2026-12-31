@@ -8,6 +8,7 @@ Small working demos, one per folder.
 | [kill-switch-leak-test](kill-switch-leak-test) | Records DNS lookups that escape a VPN while it starts, fails and restarts. Command line only, not hosted |
 | [apk-http-check](apk-http-check) | Reads an Android app file and says whether the app allows unencrypted HTTP. Command line only, not hosted |
 | [update-signature-check](update-signature-check) | Shows which changed Android updates the signature check refuses and which it accepts. Command line only, not hosted |
+| [tls-pq-check](tls-pq-check) | Reports a TLS server's leaf-certificate curve and whether its negotiated key exchange includes ML-KEM. Command line only, not hosted |
 
 ## Hosting
 
